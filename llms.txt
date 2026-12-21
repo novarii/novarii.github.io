@@ -10,6 +10,7 @@
 - HerdrMods: https://herdrmods.com/author/novarii/
 
 ## Builds
+- cactusfs (Rust): https://github.com/novarii/cactusfs — Versioned, content-addressed filesystem for AI agents (FastCDC + BLAKE3, FUSE, git smart-HTTP, S3/FDB, TLA+ specs, DST).
 - agent-hibernate (Rust): https://github.com/novarii/agent-hibernate — Free ~300 MB to 2 MB per idle coding-agent session (Claude Code, pi, agy); resume on first keystroke.
 - sklint (Go): https://github.com/novarii/sklint — Zero-dependency SKILL.md sanitizer using swappable System-One decision models and deterministic code circuits.
 - component-extractor (JS): https://github.com/novarii/component-extractor — Claude Code plugin extracting shipped WebGL/SVG/CSS-composite components with quantitative oracles.
