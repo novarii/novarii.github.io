@@ -6,14 +6,11 @@
     <title>Eray (Ray) Bozoglu — novarii</title>
     <meta
       name="description"
-      content="Eray (Ray) Bozoglu (novarii). Co-founder at Ansur. Building AI autopilot for legacy manufacturing and ERP systems, agent infrastructure, and deterministic developer tools."
+      content="Eray (Ray) Bozoglu (novarii) — projects, upstream contributions, and notes."
     />
     <link rel="canonical" href="https://novarii.github.io/" />
     <meta property="og:title" content="Eray (Ray) Bozoglu — novarii" />
-    <meta
-      property="og:description"
-      content="Co-founder at Ansur. Agent infrastructure, deterministic tools, and AI systems for legacy manufacturing."
-    />
+    <meta property="og:description" content="Projects, upstream contributions, and notes." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://novarii.github.io/" />
     <meta name="twitter:card" content="summary" />
@@ -27,20 +24,6 @@
         "name": "Eray Bozoglu",
         "alternateName": ["Ray Bozoglu", "Ray", "novarii", "novari"],
         "url": "https://novarii.github.io/",
-        "jobTitle": "Co-Founder",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Ansur",
-          "url": "https://useansur.com"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Rochester"
-        },
-        "homeLocation": {
-          "@type": "Place",
-          "name": "San Francisco, CA"
-        },
         "sameAs": [
           "https://github.com/novarii",
           "https://x.com/novarii__",
@@ -61,20 +44,8 @@
           <li><a href="https://x.com/novarii__">X</a></li>
           <li><a href="https://www.linkedin.com/in/eray-bozoglu/">LinkedIn</a></li>
           <li><a href="https://news.ycombinator.com/user?id=novarii_">HN</a></li>
-          <li><a href="https://useansur.com">Ansur</a></li>
         </ul>
       </header>
-
-      <p>
-        Co-founder at <a href="https://useansur.com">Ansur</a>, building AI autopilot for legacy
-        manufacturing and ERP systems — reverse-engineering undocumented SAP add-ons and shipping
-        production MES software onto real factory floors.
-      </p>
-      <p class="muted">
-        Grew up around my dad's factory floor in Turkey; studied CS &amp; Economics at the
-        University of Rochester. Outside Ansur, I build agent infrastructure, deterministic tooling,
-        and small local utilities whenever something on my machine gets annoying enough.
-      </p>
 
       <section>
         <h2>Built</h2>
@@ -83,17 +54,16 @@
             <a class="entry-title" href="https://github.com/novarii/agent-hibernate">agent-hibernate</a>
             <span class="entry-meta">Rust · Dec 2026</span>
             <span class="entry-desc">
-              Free ~300 MB down to 2 MB per idle coding-agent session (Claude Code, pi, agy) and
-              resume on the first keystroke. Built after 60 forgotten sessions OOM'd my server.
+              Free ~300 MB down to 2 MB per idle coding-agent session (Claude Code, pi, agy);
+              resume on the first keystroke.
             </span>
           </li>
           <li>
             <a class="entry-title" href="https://github.com/novarii/sklint">sklint</a>
             <span class="entry-meta">Go · Dec 2026</span>
             <span class="entry-desc">
-              Zero-dependency SKILL.md security sanitizer combining swappable System-One decision
-              models with deterministic code circuits (0 false blocks across 100 random skills.sh
-              skills).
+              Zero-dependency SKILL.md sanitizer using swappable System-One decision models and
+              deterministic code circuits.
             </span>
           </li>
           <li>
@@ -101,7 +71,7 @@
             <span class="entry-meta">JS · Jun 2026</span>
             <span class="entry-desc">
               Claude Code plugin to extract shipped WebGL, SVG, and CSS-composite components and
-              verify fidelity against quantitative oracles.
+              verify fidelity with quantitative oracles.
             </span>
           </li>
           <li>
@@ -116,7 +86,7 @@
             <a class="entry-title" href="https://github.com/novarii/vibe-cli">vibe-cli</a>
             <span class="entry-meta">Go · Feb 2026</span>
             <span class="entry-desc">
-              Docker-sandboxed multi-worktree runner for parallel autonomous Claude Code sessions.
+              Docker-sandboxed multi-worktree runner for Claude Code sessions.
             </span>
           </li>
         </ul>
@@ -129,16 +99,15 @@
             <a class="entry-title" href="https://github.com/anomalyco/tear/pull/277">anomalyco/tear #277</a>
             <span class="entry-meta">Merged · Dec 2026</span>
             <span class="entry-desc">
-              Fail loudly when Linux namespace setup returns EPERM under Ubuntu 24.04 AppArmor
-              after unshare(), instead of silently leaving loopback down.
+              Fail loudly when Linux namespace setup returns EPERM after unshare().
             </span>
           </li>
           <li>
             <a class="entry-title" href="https://github.com/wrong-nebula/sculta/issues/819">wrong-nebula/sculta #819</a>
             <span class="entry-meta">Issue · Dec 2026</span>
             <span class="entry-desc">
-              Silent inverted-shell geometry bug under deform("bend") caught via a manifold3d
-              differential fuzzer.
+              Silent inverted-shell geometry bug under deform("bend") caught via manifold3d
+              differential fuzzing.
             </span>
           </li>
           <li>
@@ -152,29 +121,20 @@
       </section>
 
       <section>
-        <h2>Notes &amp; Press</h2>
+        <h2>Notes</h2>
         <ul class="entries">
           <li>
             <a class="entry-title" href="/notes/leading-subagents.html">Stop your orchestrator from leading its subagents</a>
             <span class="entry-meta">Dec 12, 2026</span>
             <span class="entry-desc">
-              Graded ~1,500 subagent prompts with a classifier, found orchestrators injecting
-              opinions into reviewers, and tested a 100-word AGENTS.md fix on Gemini 4 Neon and
-              Claude Opus 5.5.
-            </span>
-          </li>
-          <li>
-            <a class="entry-title" href="https://www.digitaljournal.com/tech-science/eray-bozoglu-grew-up-on-the-factory-floor-where-his-father-worked-it-sent-him-into-the-least-glamorous-corner-of-ai/article">Digital Journal profile</a>
-            <span class="entry-meta">Nov 30, 2026</span>
-            <span class="entry-desc">
-              Factory floor in Turkey to reverse-engineering SAP and shipping MES on live lines.
+              100-word AGENTS.md section tested on Gemini 4 Neon and Claude Opus 5.5.
             </span>
           </li>
         </ul>
       </section>
 
       <footer>
-        <span>San Francisco, CA</span>
+        <span>novarii</span>
         <span><a href="/llms.txt">llms.txt</a></span>
       </footer>
     </main>

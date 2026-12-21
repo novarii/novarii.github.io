@@ -1,8 +1,5 @@
 # Eray (Ray) Bozoglu — novarii
 
-Co-founder at Ansur (https://useansur.com), building AI autopilot for legacy manufacturing and ERP systems.
-Based in San Francisco, CA. University of Rochester (CS & Economics).
-
 ## Profiles
 - Website: https://novarii.github.io/
 - GitHub: https://github.com/novarii
@@ -12,17 +9,17 @@ Based in San Francisco, CA. University of Rochester (CS & Economics).
 - Devpost: https://devpost.com/novarii
 - HerdrMods: https://herdrmods.com/author/novarii/
 
-## Selected Open-Source Builds
-- agent-hibernate (Rust): https://github.com/novarii/agent-hibernate — Free ~300 MB to 2 MB per idle coding-agent session (Claude Code, pi, agy) and resume on first keystroke.
-- sklint (Go): https://github.com/novarii/sklint — Zero-dependency SKILL.md security sanitizer combining swappable System-One decision models with deterministic code circuits.
-- component-extractor (JS): https://github.com/novarii/component-extractor — Claude Code plugin extracting shipped WebGL/SVG/CSS-composite components with quantitative verification oracles.
-- sap-hana-mcp (TypeScript): https://github.com/novarii/sap-hana-mcp — MCP broker for SAP HANA & Business One Service Layer with SQL validation, approval gates, and audit logging.
-- vibe-cli (Go): https://github.com/novarii/vibe-cli — Docker-sandboxed multi-worktree runner for parallel Claude Code sessions.
+## Builds
+- agent-hibernate (Rust): https://github.com/novarii/agent-hibernate — Free ~300 MB to 2 MB per idle coding-agent session (Claude Code, pi, agy); resume on first keystroke.
+- sklint (Go): https://github.com/novarii/sklint — Zero-dependency SKILL.md sanitizer using swappable System-One decision models and deterministic code circuits.
+- component-extractor (JS): https://github.com/novarii/component-extractor — Claude Code plugin extracting shipped WebGL/SVG/CSS-composite components with quantitative oracles.
+- sap-hana-mcp (TypeScript): https://github.com/novarii/sap-hana-mcp — MCP broker for SAP HANA & Business One Service Layer.
+- vibe-cli (Go): https://github.com/novarii/vibe-cli — Docker-sandboxed multi-worktree runner for Claude Code sessions.
 
-## Selected Upstream Contributions
-- anomalyco/tear #277 (merged): https://github.com/anomalyco/tear/pull/277 — Fail loudly on Linux namespace setup EPERM under Ubuntu 24.04 AppArmor.
-- manaflow-ai/cmux #889 (merged): https://github.com/manaflow-ai/cmux/pull/889 — Fix orphaned child processes in Ghostty terminal surfaces.
-- wrong-nebula/sculta #819 (issue): https://github.com/wrong-nebula/sculta/issues/819 — Silent inverted-shell geometry bug under deform("bend") via manifold3d differential fuzzing.
+## Upstream
+- anomalyco/tear #277 (merged): https://github.com/anomalyco/tear/pull/277
+- manaflow-ai/cmux #889 (merged): https://github.com/manaflow-ai/cmux/pull/889
+- wrong-nebula/sculta #819 (issue): https://github.com/wrong-nebula/sculta/issues/819
 
 ## Notes
 - Stop your orchestrator from leading its subagents: https://novarii.github.io/notes/leading-subagents.html
