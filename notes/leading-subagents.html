@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stop your orchestrator from leading its subagents — Eray (Ray) Bozoglu</title>
+    <meta
+      name="description"
+      content="A 100-word AGENTS.md section to keep orchestrator models from biasing independent subagents, tested on Gemini 4 Neon and Claude Opus 5.5."
+    />
+    <link rel="canonical" href="https://novarii.github.io/notes/leading-subagents.html" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Eray (Ray) Bozoglu</a>
+      <h1>Stop your orchestrator from leading its subagents</h1>
+      <span class="note-date">December 12, 2026</span>
+
+      <p>
+        I pulled roughly 1,500 subagent prompts from my own agent threads and graded them with a
+        classifier. On judgment tasks — code reviews, second opinions, open research, ranking —
+        orchestrators routinely leaked their own conclusions, suspicions, and favorite options into
+        the subagent prompt, turning an "independent" reviewer into a rubber stamp.
+      </p>
+      <p>
+        Dropping the 100-word block below into <code>AGENTS.md</code> cleanly separates execution
+        delegation (where you want full context) from judgment delegation (where the subagent's
+        value is independence). Tested on Gemini 4 Neon and Claude Opus 5.5.
+      </p>
+
+      <pre><code>## Delegating
+
+For execution tasks (build, fix, look up), give the subagent every fact and
+constraint it needs. For judgment tasks (review, second opinion, ranking,
+open research, testing what someone understood), its value is independence
+from you: send the material and the goal, not your conclusions, suspicions,
+favourite option or examples that give the answer away. Ask open questions,
+not loaded ones, and leave the method to it, but always pass on the tools,
+access and constraints the user asked for. If the subagent could guess what
+you expect to hear, cut until it can't. Send a user's neutral prompt verbatim.</code></pre>
+
+      <p class="muted">
+        Originally posted as a
+        <a href="https://gist.github.com/novarii/5ff5c268dc0c3829f5e45c5675ca002a">GitHub Gist</a>
+        and on <a href="https://x.com/novarii__">X (@novarii__)</a>.
+      </p>
+    </main>
+  </body>
+</html>
