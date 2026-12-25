@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One flipped bit stops many of Qwen3.5-0.8B's thinking loops — Eray (Ray) Bozoglu</title>
+    <meta
+      name="description"
+      content="Flipping one stored sign bit in Qwen3.5-0.8B raises MATH-500 from 8.4% to 35.6% (2B: 68.0% to 80.6%), though turning thinking off matches or beats it."
+    />
+    <link rel="canonical" href="https://novarii.github.io/notes/qwen35-one-bit.html" />
+    <meta property="og:title" content="One flipped bit stops many of Qwen3.5-0.8B's thinking loops" />
+    <meta
+      property="og:description"
+      content="MATH-500: 0.8B goes 8.4% to 35.6% (+27.2), 2B goes 68.0% to 80.6% (+12.6). Four control bits do nothing. Turning thinking off still matches or beats it."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://novarii.github.io/notes/qwen35-one-bit.html" />
+    <meta property="og:image" content="https://novarii.github.io/notes/assets/qwen35-one-bit.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@novarii__" />
+    <meta name="twitter:creator" content="@novarii__" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="note">
+      <a class="back" href="/">← Eray (Ray) Bozoglu</a>
+      <h1>One flipped bit stops many of Qwen3.5-0.8B's thinking loops</h1>
+      <span class="note-date">December 24, 2026</span>
+
+      <p>
+        With thinking on, Qwen3.5-0.8B usually falls into a repetition loop and runs out of tokens
+        before it answers. Flipping one bit of the weight file raises its MATH-500 score from
+        <strong>8.4% to 35.6%</strong> (+27.2 points, 95% interval +23.0 to +31.4). The same bit
+        position in Qwen3.5-2B raises it from <strong>68.0% to 80.6%</strong> (+12.6, +9.0 to
+        +16.2).
+      </p>
+      <p>
+        <strong>This is a loop fix, and there are easier ones.</strong> Turning thinking off scores
+        49.6% on the 0.8B and 80.0% on the 2B with no edit. If every cut-off run is forced to give
+        an answer, the bit is worth only 7.2 points on the 0.8B and 3.0 on the 2B.
+      </p>
+
+      <figure>
+        <img
+          src="/notes/assets/qwen35-one-bit.png"
+          alt="MATH-500 accuracy by arm for Qwen3.5-0.8B, and a ranked scan of 212 single-bit flips showing layer 12 head 12 with the lowest loop rate."
+        />
+        <figcaption>MATH-500 scores by arm, and the scan of 212 single-bit flips.</figcaption>
+      </figure>
+
+      <h2>The edit</h2>
+      <p>
+        The bit is the sign of <code>layers.12.linear_attn.dt_bias[12]</code>, moving from
+        <code>-4.96875</code> to <code>+4.96875</code> (byte <code>0xc0</code> to
+        <code>0x40</code>). That value helps set how quickly one attention head (layer 12, head 12)
+        forgets. By arithmetic from the weights, its memory at zero input drops from 857 tokens to
+        1.2 (not measured inside the running model).
+      </p>
+      <p>
+        On a copy of <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen3.5-0.8B</a> (revision
+        <code>2fc06364</code>):
+      </p>
+      <pre><code>printf '\x40' | dd of=model.safetensors-00001-of-00001.safetensors bs=1 seek=674717377 conv=notrunc
+# sha256 before 04b1c301...  after add18d24...</code></pre>
+      <p>
+        <strong>The head is not my discovery.</strong>
+        <a href="https://arxiv.org/abs/2612.19633">Hong and Jang</a> found it and shortened its
+        memory by changing a different number. What this adds is that one stored bit is enough.
+      </p>
+
+      <h2>Results</h2>
+      <p>
+        MATH-500: all 500 problems, one sample each, 32,768-token limit. "Forced" means each run
+        that hit the limit was made to state a final answer.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Setting</th>
+            <th class="num">Score</th>
+            <th class="num">Hit limit</th>
+            <th class="num">Forced</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0.8B</td>
+            <td>stock</td>
+            <td class="num">8.4%</td>
+            <td class="num">92.2%</td>
+            <td class="num">49.6%</td>
+          </tr>
+          <tr>
+            <td>0.8B</td>
+            <td><strong>one bit</strong></td>
+            <td class="num"><strong>35.6%</strong></td>
+            <td class="num">62.8%</td>
+            <td class="num">56.8%</td>
+          </tr>
+          <tr>
+            <td>0.8B</td>
+            <td>
+              <a href="https://rikiyat.github.io/blog/weight-space-programming/">131,072-weight edit</a>
+              (Takehi et al.)
+            </td>
+            <td class="num">52.2%</td>
+            <td class="num">28.4%</td>
+            <td class="num">59.2%</td>
+          </tr>
+          <tr>
+            <td>0.8B</td>
+            <td>stock, thinking off</td>
+            <td class="num">49.6%</td>
+            <td class="num">8.4%</td>
+            <td class="num">not run</td>
+          </tr>
+          <tr>
+            <td>2B</td>
+            <td>stock</td>
+            <td class="num">68.0%</td>
+            <td class="num">31.8%</td>
+            <td class="num">87.2%</td>
+          </tr>
+          <tr>
+            <td>2B</td>
+            <td><strong>one bit</strong></td>
+            <td class="num"><strong>80.6%</strong></td>
+            <td class="num">18.6%</td>
+            <td class="num">90.2%</td>
+          </tr>
+          <tr>
+            <td>2B</td>
+            <td>stock, thinking off</td>
+            <td class="num">80.0%</td>
+            <td class="num">4.4%</td>
+            <td class="num">not run</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li>
+          <strong>Other bits do nothing useful.</strong> The same flip at four other 0.8B heads
+          scored 5.4% to 7.6%. A control head on the 2B scored 67.8%.
+        </li>
+        <li>
+          <strong>GSM8K, first 500 test problems, 0.8B:</strong> 13.0% to 56.6% (+43.6, +39.2 to
+          +48.2). Thinking off and forced answers were not run here.
+        </li>
+        <li>
+          <strong>The gain comes from finishing.</strong> On the 0.8B, finished runs went from 39 to
+          186. All 39 were correct before, and 177 of the 186 after.
+        </li>
+        <li>
+          <strong>Works in a quantized build.</strong> Flipping the same bit in a Q4_K_M GGUF under
+          stock <code>llama.cpp</code> on 24 GSM8K practice problems (8,192-token limit) moved
+          correct answers from 4 to 11. Small demo, not a benchmark.
+        </li>
+        <li>
+          <strong>Little side damage observed.</strong> WikiText next-token loss moved from 2.968
+          to 2.966 (0.8B) and 2.617 to 2.623 (2B). Exact copying stayed at 150/150 and 149/150.
+        </li>
+      </ul>
+
+      <h2>Is this bit special?</h2>
+      <p>
+        I flipped each of the 212 negative sign bits of this type in the 0.8B, one at a time, on
+        practice problems. Stock looped on 83.3% of 96 traces. Layer 12 head 12 gave the lowest rate
+        at 57.3%; the next best was 68.8%.
+      </p>
+      <p>
+        On 222 new problems, the top five retested with layer 12 head 12 lowest again at 57.2%
+        against 77.9% for stock. Layer 13 head 13 came second at 63.1%, too close to separate
+        (<code>p = 0.17</code>). So this bit is the best I found, not necessarily the only one that
+        helps.
+      </p>
+
+      <h2>Preregistered predictions</h2>
+      <p>P1 to P5 were locked before generating anything; P6 and P7 before their own runs.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Prediction</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P1</td>
+            <td>0.8B gains at least 20 points (dead below 10)</td>
+            <td>held, +27.2</td>
+          </tr>
+          <tr>
+            <td>P2</td>
+            <td>runs hitting the limit fall by at least 20 points</td>
+            <td>held, -29.4</td>
+          </tr>
+          <tr>
+            <td>P3</td>
+            <td>every 0.8B control within 10 points of stock</td>
+            <td>held, -0.8 to -3.0</td>
+          </tr>
+          <tr>
+            <td>P4</td>
+            <td>one bit scores below the 131,072-weight edit</td>
+            <td>held, 16.6 lower</td>
+          </tr>
+          <tr>
+            <td>P5</td>
+            <td>thinking off at least matches one bit on the 0.8B</td>
+            <td>held, 14.0 higher</td>
+          </tr>
+          <tr>
+            <td>P6</td>
+            <td>GSM8K gains at least 20 points</td>
+            <td>held, +43.6 (reduced set)</td>
+          </tr>
+          <tr>
+            <td>P7</td>
+            <td>2B gains at least 3 points</td>
+            <td>held, +12.6</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>
+          <strong>Independent verification:</strong> a second grader recomputed every MATH-500 arm
+          from the raw samples and agreed with the primary grader
+          (<a href="https://github.com/nathanrs/weight-space-lp">weight-space-lp</a>) within 1.6
+          points. Each flipped file was diffed byte-by-byte to confirm a single-byte change.
+        </li>
+        <li>
+          <strong>One sample per problem, one seed.</strong> Main gaps dwarf the noise; the 2B
+          forced gain (+3.0) is borderline (<code>p = 0.049</code>).
+        </li>
+        <li>
+          <strong>Reduced GSM8K set.</strong> Cut from 1,319 to 500 problems partway through to save
+          GPU time (before inspecting any answers), then both arms restarted from scratch.
+        </li>
+        <li>
+          <strong>Scan settings were tuned.</strong> Changed twice because stock barely looped at
+          first; the 222-problem retest used new problems with the same settings.
+        </li>
+        <li>
+          <strong>Exploratory checks.</strong> Forced answers, the 212-bit scan, side-damage
+          checks, the GGUF demo, and 2B thinking off had no prior predictions.
+        </li>
+        <li>
+          <strong>Long-context recall is untested.</strong> Loss checks used only 1,024-token
+          blocks, and IFEval was not run.
+        </li>
+      </ul>
+
+      <p class="muted">
+        <a href="https://arxiv.org/abs/2612.05890">Prior preregistered work</a> had already shown
+        that turning thinking off recovers most of the gain from the 131,072-weight edit.
+        Originally posted on
+        <a href="https://x.com/novarii__/status/2136233946597695957">X (@novarii__)</a>.
+      </p>
+    </main>
+  </body>
+</html>

@@ -25,4 +25,5 @@
 - wrong-nebula/sculta #819 (fixed upstream): https://github.com/wrong-nebula/sculta/issues/819
 
 ## Notes
+- One flipped bit stops many of Qwen3.5-0.8B's thinking loops: https://novarii.github.io/notes/qwen35-one-bit.html
 - Stop your orchestrator from leading its subagents: https://novarii.github.io/notes/leading-subagents.html
