@@ -18,9 +18,11 @@
 - vibe-cli (Go): https://github.com/novarii/vibe-cli — Docker-sandboxed multi-worktree runner for Claude Code sessions.
 
 ## Upstream
+- ruby/ruby #21196 (merged): https://github.com/ruby/ruby/pull/21196
+- llvm/llvm-project #254941 (merged): https://github.com/llvm/llvm-project/pull/254941
 - anomalyco/tear #277 (merged): https://github.com/anomalyco/tear/pull/277
 - manaflow-ai/cmux #889 (merged): https://github.com/manaflow-ai/cmux/pull/889
-- wrong-nebula/sculta #819 (issue): https://github.com/wrong-nebula/sculta/issues/819
+- wrong-nebula/sculta #819 (fixed upstream): https://github.com/wrong-nebula/sculta/issues/819
 
 ## Notes
 - Stop your orchestrator from leading its subagents: https://novarii.github.io/notes/leading-subagents.html
